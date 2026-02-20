@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      h2 {
+        font-family: "Segoe UI", sans-serif;
+        color: #2c3e50;
+        margin-bottom: 10px;
+      }
+
+      .section {
+        margin: 30px 0;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: #f7f9fc;
+      }
+
+      .section p {
+        font-size: 15px;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <h1 style="letter-spacing: 2px">Portfolio</h1>
+
+      <p class="designation">
+        Vivekanand education socity's institute of technology
+      </p>
+    </header>
+
+    <div class="profile-container">
+      <img src="photuu.jpg" class="profile-photo" alt="Profile Photo" />
+
+      <div class="profile-text">
+        <h2>About Me</h2>
+        <p style="color: #555">
+          I am a <b>Kaustubh Patil</b> a student of VESIT second year currently
+          pursuing Information technology with a strong interest in technology,
+          software development, and continuous learning. I aspire to build
+          meaningful solutions that create real-world impact.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Hobbies</h2>
+      <p>
+        Running marathons, gym workouts, trekking, reading self-improvement
+        books, and exploring new technologies.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Passion</h2>
+      <p>
+        I am deeply passionate about software development, artificial
+        intelligence, and using technology to solve real-life problems.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Past Work</h2>
+      <p>
+        Worked on academic projects involving web development, AI-based case
+        studies, and programming assignments in Java and Python.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Social Life</h2>
+      <p>
+        I enjoy participating in technical events, group activities, fitness
+        communities, and volunteering opportunities.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Click to change text</h2>
+
+      <p id="changeText">Hellooo Maam .</p>
+      <button onclick="changeParagraph()">Change Text</button>
+
+      <hr />
+      <br />
+
+      <h3>My Skills List</h3>
+
+      <input type="text" id="userInput" placeholder="Enter a skill" />
+      <button onclick="addItem()">Add Item</button>
+      <button onclick="removeItem()">Remove Last Item</button>
+
+      <ul id="dynamicList"></ul>
+
+      <h3>Change Background Color</h3>
+      <button onclick="changeColor('white')">White</button>
+      <button onclick="changeColor('#f8c291')">Orange</button>
+      <button onclick="changeColor('#82ccdd')">Blue</button>
+      <button onclick="changeColor('#b8e994')">Green</button>
+    </div>
+
+    <footer class="footer">
+      <p>Connect with me</p>
+      <a href="https://www.linkedin.com" target="_blank">LinkedIn</a> |
+      <a href="https://github.com" target="_blank">GitHub</a> |
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+    </footer>
+    <script>
+      function changeParagraph() {
+        document.getElementById("changeText").innerText =
+          "Good Morning Maam <3 ";
+      }
+
+      function addItem() {
+        let input = document.getElementById("userInput");
+        let value = input.value.trim();
+
+        if (value === "") {
+          alert("Please enter a skill first!");
+          return;
+        }
+
+        let list = document.getElementById("dynamicList");
+        let newItem = document.createElement("li");
+        newItem.innerText = value;
+
+        list.appendChild(newItem);
+
+        input.value = "";
+      }
+
+      function removeItem() {
+        let list = document.getElementById("dynamicList");
+
+        if (list.lastChild) {
+          list.removeChild(list.lastChild);
+        } else {
+          alert("No items to remove!");
+        }
+      }
+
+      function changeColor(color) {
+        document.body.style.backgroundColor = color;
+      }
+    </script>
+  </body>
+</html>
